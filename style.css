@@ -144,6 +144,9 @@ button:active {
 .delete {
   background: #585454;
   color: #fe8300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .delete:hover {
