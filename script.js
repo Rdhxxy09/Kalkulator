@@ -4,15 +4,12 @@ let operation = null;
 
 // Fungsi untuk format angka dengan pemisah ribuan
 function formatNumber(num) {
-    // Pisahkan bagian integer dan desimal
     const parts = num.split('.');
     const integerPart = parts[0];
     const decimalPart = parts[1];
     
-    // Format bagian integer dengan titik sebagai pemisah ribuan
     const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     
-    // Gabungkan kembali dengan desimal jika ada
     if (decimalPart != null) {
         return formattedInteger + ',' + decimalPart;
     } else {
@@ -26,7 +23,6 @@ function removeFormat(num) {
 }
 
 function updateDisplay() {
-    // Format angka untuk ditampilkan
     const displayValue = currentOperand === '' ? '0' : formatNumber(currentOperand);
     document.getElementById('currentOperand').textContent = displayValue;
     
@@ -40,10 +36,8 @@ function updateDisplay() {
 }
 
 function appendNumber(number) {
-    // Cegah multiple decimal points (koma)
     if (number === ',' && currentOperand.includes(',')) return;
     
-    // Ganti '0' awal dengan angka baru, kecuali untuk koma desimal
     if (currentOperand === '0' && number !== ',') {
         currentOperand = number;
     } else {
@@ -65,7 +59,6 @@ function chooseOperation(op) {
 
 function calculate() {
     let result;
-    // Hapus format sebelum perhitungan
     const prev = parseFloat(removeFormat(previousOperand));
     const current = parseFloat(removeFormat(currentOperand));
     
@@ -92,11 +85,9 @@ function calculate() {
             return;
     }
     
-    // Format hasil untuk angka yang sangat besar atau sangat kecil
     if (Math.abs(result) > 999999999999 || (Math.abs(result) < 0.000001 && result !== 0)) {
         currentOperand = result.toExponential(6);
     } else {
-        // Batasi desimal untuk hasil yang lebih rapi
         currentOperand = parseFloat(result.toFixed(10)).toString();
     }
     
